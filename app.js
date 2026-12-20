@@ -42,7 +42,7 @@ if(page==='index'){
   'gadeokdo-international-airport': ['Passenger Terminal', 2024, 2025, 9],
   'rfhic-office-building': ['Office', 2020, null, 12],
   'single-family-residential': ['Housing', 2021, 2022, 8],
-  'gongju-singwan-608': ['Mixed-use'],
+  'gongju-singwan-608': ['Mixed-use', 2021, 2024],
   'public-multi-family-residential': ['Housing'],
   'ewha': ['University', 2018, null, 6],
   'gonghang-dong': ['Urban Design', 2016, null, 8],

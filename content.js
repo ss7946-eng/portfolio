@@ -139,6 +139,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "gongju-singwan-608",
+      "dates": "2021–2024",
       "title": "Gongju Singwan 608 Mixed-use Complex",
       "section": "professional",
       "category": "Mixed-use / SD/DD",
