@@ -123,16 +123,16 @@ window.PORTFOLIO = {
       "practice": "Independent Commissioned Project",
       "role": "Main Designer",
       "description": "An independently commissioned single-family residence. As main designer, Hannah led the entire architectural design and produced full construction drawings and 3D interior construction models under the supervision of a licensed architect.",
-      "image": "images/cl-house/main.webp",
+      "image": "images/P03_CL House/main.webp",
       "demo": false,
       "number": "03",
       "dates": "2021.08 – 2022.08",
       "contribution": "Overall architectural design; full construction drawings; 3D interior construction models under licensed-architect supervision",
       "images": [
-        "images/cl-house/main.webp",
-        "images/cl-house/1.webp",
-        "images/cl-house/2.webp",
-        "images/cl-house/3.webp"
+        "images/P03_CL House/main.webp",
+        "images/P03_CL House/1.webp",
+        "images/P03_CL House/2.webp",
+        "images/P03_CL House/3.webp"
       ],
       "selected": true,
       "folder": "P03_CL House"
@@ -178,45 +178,45 @@ window.PORTFOLIO = {
       "category": "Academic project",
       "type": "Academic project",
       "number": "03",
-      "image": "images/ewha/01_collage.webp",
+      "image": "images/A03_Ewha/01_collage.webp",
       "images": [
-        "images/ewha/01_collage.webp",
-        "images/ewha/03_sec-1.webp",
-        "images/ewha/03_sec-2.webp",
-        "images/ewha/03_sec-3.webp",
-        "images/ewha/04_cg_ext_2.webp",
-        "images/ewha/06_stru.webp",
-        "images/ewha/08_process-01.webp",
-        "images/ewha/08_process-02.webp",
-        "images/ewha/08_process-04.webp"
+        "images/A03_Ewha/01_collage.webp",
+        "images/A03_Ewha/03_sec-1.webp",
+        "images/A03_Ewha/03_sec-2.webp",
+        "images/A03_Ewha/03_sec-3.webp",
+        "images/A03_Ewha/04_cg_ext_2.webp",
+        "images/A03_Ewha/06_stru.webp",
+        "images/A03_Ewha/08_process-01.webp",
+        "images/A03_Ewha/08_process-02.webp",
+        "images/A03_Ewha/08_process-04.webp"
       ],
       "gallery": [
         {
           "label": "03_SEC",
           "images": [
-            "images/ewha/03_sec-1.webp",
-            "images/ewha/03_sec-2.webp",
-            "images/ewha/03_sec-3.webp"
+            "images/A03_Ewha/03_sec-1.webp",
+            "images/A03_Ewha/03_sec-2.webp",
+            "images/A03_Ewha/03_sec-3.webp"
           ]
         },
         {
           "label": "04_CG_EXT_2",
           "images": [
-            "images/ewha/04_cg_ext_2.webp"
+            "images/A03_Ewha/04_cg_ext_2.webp"
           ]
         },
         {
           "label": "06_STRU",
           "images": [
-            "images/ewha/06_stru.webp"
+            "images/A03_Ewha/06_stru.webp"
           ]
         },
         {
           "label": "08_PROCESS",
           "images": [
-            "images/ewha/08_process-01.webp",
-            "images/ewha/08_process-02.webp",
-            "images/ewha/08_process-04.webp"
+            "images/A03_Ewha/08_process-01.webp",
+            "images/A03_Ewha/08_process-02.webp",
+            "images/A03_Ewha/08_process-04.webp"
           ]
         }
       ],
@@ -231,23 +231,23 @@ window.PORTFOLIO = {
       "category": "Academic project",
       "type": "Academic project",
       "number": "06",
-      "image": "images/gonghang-dong/main.webp",
+      "image": "images/A06_Urban Regeneration Strategy Six Points Illuminating Gonghang-dong/main.webp",
       "images": [
-        "images/gonghang-dong/main.webp",
-        "images/gonghang-dong/1.webp",
-        "images/gonghang-dong/2.webp"
+        "images/A06_Urban Regeneration Strategy Six Points Illuminating Gonghang-dong/main.webp",
+        "images/A06_Urban Regeneration Strategy Six Points Illuminating Gonghang-dong/1.webp",
+        "images/A06_Urban Regeneration Strategy Six Points Illuminating Gonghang-dong/2.webp"
       ],
       "gallery": [
         {
           "label": "1",
           "images": [
-            "images/gonghang-dong/1.webp"
+            "images/A06_Urban Regeneration Strategy Six Points Illuminating Gonghang-dong/1.webp"
           ]
         },
         {
           "label": "2",
           "images": [
-            "images/gonghang-dong/2.webp"
+            "images/A06_Urban Regeneration Strategy Six Points Illuminating Gonghang-dong/2.webp"
           ]
         }
       ],
