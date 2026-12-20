@@ -61,11 +61,11 @@
 .page-work .project-card[hidden]{display:none}
 :is(.page-work,body[data-page="index"]) .project-card .image-wrap{aspect-ratio:1}
 :is(.page-work,body[data-page="index"]) .project-card .image-wrap img{width:100%;object-fit:cover}
-.page-work .project-card{container-type:inline-size}
-.page-work .card-caption{display:block;position:relative}
-.page-work .card-title{padding-right:24px;line-height:1.18;text-wrap:pretty}
-.page-work .card-arrow{position:absolute;right:0;top:12px}
-.page-work .card-subtitle{color:#646464;margin-top:6px;font-size:clamp(11px,4.75cqi,14px);line-height:1.4;letter-spacing:-.015em}
+:is(.page-work,body[data-page="index"]) .project-card{container-type:inline-size}
+:is(.page-work,body[data-page="index"]) .card-caption{display:block;position:relative}
+:is(.page-work,body[data-page="index"]) .card-title{padding-right:24px;line-height:1.18;text-wrap:pretty}
+:is(.page-work,body[data-page="index"]) .card-arrow{position:absolute;right:0;top:12px}
+:is(.page-work,body[data-page="index"]) .card-subtitle{color:#646464;margin-top:6px;font-size:clamp(11px,4.75cqi,14px);line-height:1.4;letter-spacing:-.015em}
 .page-work .grid .project-card .cover-title{font-size:clamp(19px,8.4cqi,36px);padding:8px 0;line-height:1.1;max-width:100%}
 
 .page-work .work-sections>.section:first-child{padding-top:0}
