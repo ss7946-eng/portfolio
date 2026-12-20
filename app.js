@@ -28,9 +28,11 @@ const resume=()=>`<div class="resume"><section class="resume-section" aria-label
 const about=(detailed=false)=>`<section class="info-row"><h2>About</h2><div class="prose reveal">${data.about.map(t=>`<p>${esc(t)}</p>`).join('')}${detailed?resume():`<figure class="about-art" style="margin-left:0;margin-right:0"><img src="${esc(data.referenceImages[8])}" alt="Architectural interior — reference image from Finn" loading="lazy" width="1000" height="750"><figcaption class="sample">Reference image · Portrait to be added</figcaption></figure>`}</div></section>`;
 const contact=(email=data.profile.email,phone=data.profile.phone,phoneHref=data.profile.phoneHref)=>`<section class="info-row" id="contact"><h2>Contact</h2><div class="contact-list">${phone&&phoneHref?roll(phone,phoneHref):''}${email?roll(`${email} ↗`,`mailto:${email}`):'<p>Let’s start a conversation.</p><p class="hint">Contact details will be added soon.</p>'}<a class="contact-link" href="work.html">Explore the work ↗</a></div></section>`;
 if(page==='index'){
+ const selectedWork=['dar','agency','ewha','single-family-residential','gadeokdo-international-airport','rfhic-office-building']
+   .map(id=>data.projects.find(project=>project.id===id)).filter(Boolean);
  let i=0;
  const head=data.headline.map(line=>`<span aria-hidden="true">${[...line].map(c=>c===' '?' ':`<span class="letter" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join('');
- main.innerHTML=`<section class="hero"><p class="eyebrow">${esc(data.name)} from ${esc(data.location)}</p><h1 aria-label="${esc(data.headline.join(' '))}">${head}</h1><p class="tagline">${esc(data.tagline)}</p></section>${gallery(data.projects.filter(project=>project.selected))}${intro()}${about()}${contact()}`;
+ main.innerHTML=`<section class="hero"><p class="eyebrow">${esc(data.name)} from ${esc(data.location)}</p><h1 aria-label="${esc(data.headline.join(' '))}">${head}</h1><p class="tagline">${esc(data.tagline)}</p></section>${gallery(selectedWork)}${intro()}${about()}${contact()}`;
 }else if(page==='work'){
  const sections = Object.entries(sectionLabels).map(([id, label]) => ({
   id, label,
