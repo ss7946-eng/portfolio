@@ -52,3 +52,16 @@
 
 /* File-number groups are manual, keyboard-accessible image carousels. */
 .image-carousel{position:relative}.carousel-slides{background:#f7f7f5}.project-images .carousel-slides img{width:100%;height:auto;max-height:85vh;object-fit:contain}.project-images img[hidden]{display:none}.carousel-controls{display:flex;justify-content:center;align-items:center;gap:24px;padding:14px 0 28px}.carousel-controls button{width:44px;height:44px;border:1px solid #ddd;border-radius:50%;background:white;color:#111;font-size:24px;cursor:pointer}.carousel-controls button:hover{background:#111;color:white}.carousel-count{font-size:12px;color:#666;min-width:48px;text-align:center}
+
+/* Work filters and captions */
+.page-work .work-index{gap:clamp(12px,3vw,36px);font-size:clamp(13px,3.6vw,16px)}
+.page-work .work-index a{color:#656565;border-bottom:2px solid transparent;padding:8px 0}
+.page-work .work-index a:is(:hover,[aria-current]){color:var(--ink);border-color:currentColor}
+.page-work .work-index [aria-current]{font-weight:500}
+.page-work .project-card[hidden]{display:none}
+.page-work .project-card{container-type:inline-size}
+.page-work .card-caption{display:block;position:relative}
+.page-work .card-title{padding-right:24px;line-height:1.18;text-wrap:pretty}
+.page-work .card-arrow{position:absolute;right:0;top:12px}
+.page-work .card-subtitle{color:#646464;margin-top:6px;font-size:clamp(11px,4.75cqi,14px);line-height:1.4;letter-spacing:-.015em}
+.page-work .grid .project-card .cover-title{font-size:clamp(19px,8.4cqi,36px);padding:8px 0;line-height:1.1;max-width:100%}

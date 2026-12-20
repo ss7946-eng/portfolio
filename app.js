@@ -3,7 +3,7 @@
 const data=window.PORTFOLIO;
 const sectionLabels = {
  professional: 'Professional',
- education: 'Education',
+ education: 'Academic',
  other: 'Other'
 };
 const main=document.querySelector('#main');
@@ -14,7 +14,7 @@ const mark=`<svg class="mark" viewBox="0 0 24 28" aria-hidden="true">${Array.fro
 const contactHref='contact.html';
 document.querySelector('#header').innerHTML=`<a href="index.html" class="brand" aria-label="${esc(data.name)} home">${mark}${esc(data.name)}</a><nav class="nav" aria-label="Main navigation">${roll('Work','work.html',page==='work'?'aria-current="page"':'')}${roll('About','about.html',page==='about'?'aria-current="page"':'')}${roll('Contact',contactHref,page==='contact'?'aria-current="page"':'')}</nav>`;
 document.querySelector('#footer').innerHTML=`<a class="footer-wordmark" href="index.html" aria-label="Back to home">${mark}<span>${esc(data.name)}</span></a><div class="footer-bottom"><p>Architecture & design<br>Based in ${esc(data.location)}</p><nav class="footer-nav" aria-label="Portfolio links">${roll('Work','work.html')}${roll('About','about.html')}${roll('Contact',contactHref)}</nav><nav class="footer-nav" aria-label="More links">${roll('GitHub','https://github.com/ss7946-eng/portfolio')}${roll('Privacy','privacy.html')}${roll('Back to top','#main')}</nav></div><div class="footer-credits"><p class="footer-demo">Introductory reference images are from <a class="text-link" href="https://finn.framer.media/" target="_blank" rel="noopener noreferrer">Finn</a>. They are visual placeholders, not photographs of the listed projects.</p><span>${esc(data.name)} ${new Date().getFullYear()}</span></div>`;
-const projectCover=(p,detail=false)=>`<div class="project-cover ${detail?'project-cover-detail':''}" aria-label="${esc(p.title)} — project images coming soon"><div class="cover-top"><span>${esc(sectionLabels[p.section])}</span><span>${esc(p.number||'')}</span></div><div class="cover-title">${detail?'Project images<br>coming soon':esc(p.title)}</div><div class="cover-bottom"><span>${esc(p.type||p.category||'')}</span><span>${detail?esc(p.scope||''):'Images coming soon'}</span></div></div>`;
+const projectCover=(p,detail=false)=>`<div class="project-cover ${detail?'project-cover-detail':''}" aria-label="${esc(p.title)} — project images coming soon"><div class="cover-top"><span>${esc(sectionLabels[p.section])}</span><span>${esc(p.number||'')}</span></div><div class="cover-title">${detail?'Project images<br>coming soon':esc(p.title)}</div><div class="cover-bottom"><span>${esc(page==='work'?'':p.type||p.category||'')}</span><span>${detail?esc(p.scope||''):'Images coming soon'}</span></div></div>`;
 const card=(p,i=0)=>`<a class="project-card reveal" href="project.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.title)} — view project"><div class="image-wrap">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="${i<2?'eager':'lazy'}" decoding="async" width="800" height="1000">`:projectCover(p)}</div><div class="card-caption"><div><h3 class="card-title">${esc(p.title)}</h3>${p.category?`<p class="card-subtitle">${esc(p.category)}</p>`:''}</div><span class="card-arrow" aria-hidden="true">↗</span></div></a>`;
 const gallery=(projects,heading='Selected work',more=false,id='')=>`<section ${id?`id="${id}"`:''} class="section ${more?'more-work':''}" aria-label="${heading}"><div class="section-heading"><h2>${heading}</h2>${more?'<a class="text-link" href="work.html">View all ↗</a>':`<span class="small-note">${String(projects.length).padStart(2,'0')} projects</span>`}</div>${projects.length?`<div class="grid">${projects.map(card).join('')}</div>`:'<div class="work-empty"><p>Academic projects will be added here.</p></div>'}</section>`;
 const projectGallery=p=>{
@@ -34,18 +34,59 @@ if(page==='index'){
  const head=data.headline.map(line=>`<span aria-hidden="true">${[...line].map(c=>c===' '?' ':`<span class="letter" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join('');
  main.innerHTML=`<section class="hero"><p class="eyebrow">${esc(data.name)} from ${esc(data.location)}</p><h1 aria-label="${esc(data.headline.join(' '))}">${head}</h1><p class="tagline">${esc(data.tagline)}</p></section>${gallery(selectedWork)}${intro()}${about()}${contact()}`;
 }else if(page==='work'){
- const sections = Object.entries(sectionLabels).map(([id, label]) => ({
-  id, label,
-  projects: data.projects.filter(project => project.section === id)
-   .sort((a, b) => a.number.localeCompare(b.number))
- })).filter(section => section.projects.length);
- const sectionLinks = sections.map(({id, label, projects}) =>
-  `<a href="#${id}">${esc(label)} <span>${String(projects.length).padStart(2,'0')}</span></a>`
- ).join('');
- const sectionGalleries = sections.map(({id, label, projects}) => gallery(projects, label, false, id)).join('');
+ // Participation dates from project sheets, studio terms and CV, independent of completion dates.
+ // [program, first year, optional last year, optional within-year order (studio term or last month)]
+ const workInfo = {
+  'dar': ['', 2026, null, 2],
+  'agency': ['Water Infrastructure', 2026, null, 1],
+  'gadeokdo-international-airport': ['Passenger Terminal', 2024, 2025, 9],
+  'rfhic-office-building': ['Office', 2020, null, 12],
+  'single-family-residential': ['Housing', 2021, 2022, 8],
+  'gongju-singwan-608': ['Mixed-use'],
+  'public-multi-family-residential': ['Housing'],
+  'ewha': ['University', 2018, null, 6],
+  'gonghang-dong': ['Urban Design', 2016, null, 8],
+  'metaverse': ['Co-housing', 2023],
+  'innovengers': ['Startup Center', 2016, null, 6],
+  'library': ['Library', 2015, null, 6],
+  'gallery': ['Gallery'],
+  'neighborhood-podcast-friends-of-gangnam-seocho': ['Podcast', 2020, null, 12],
+  'local-bottle-shop-alfri': ['Bottle Shop', 2020, 2021, 8],
+  'pungmul-performance-planning': ['Performance', 2013, 2016, 9],
+  'graduation-exhibition-planning': ['Exhibition', 2018, null, 6],
+  'feminist-classical-concert-platform-design': ['Concert Platform', 2020, null, 12],
+  'k-pop-fan-art-merchandise-design': ['Merchandise', 2017, 2020, 5],
+  'dynamic-relaxation': ['Pavilion', 2015, null, 8],
+  'ddp-uncover-seoul': ['Pavilion', 2015, null, 6],
+  'parametric-iris-wall': ['Pavilion', 2017, null, 12]
+ };
+ const filters={all:'All',professional:'Professional',academic:'Academic',other:'Other'};
+ const aliases={education:'academic',installation:'other',installations:'other',curatorial:'other'};
+ const category=id=>aliases[id] || id;
+ const projects=data.projects.map(p=>{
+  const [program,start,end,month=0]=workInfo[p.id] || [];
+  const group=category(p.section);
+  const period=end ? start+'–'+end : start;
+  const caption=[program,filters[group],period].filter(Boolean).join(' · ');
+  return {...p,group,category:caption,sortKey:(end || start || 0)*100+month};
+ }).sort((a,b)=>b.sortKey-a.sortKey);
  main.classList.add('page-work');
- main.innerHTML=`<div class="page-heading"><h1>Work</h1><nav class="work-index" aria-label="Work sections">${sectionLinks}</nav></div><div class="work-sections">${sectionGalleries}</div>`;
- if(location.hash === '#curatorial') location.replace('#other');
+ const links=Object.entries(filters).map(([key,label])=>
+  `<a href="#${key}">${label}</a>`).join('');
+ main.innerHTML=`<div class="page-heading"><h1>Work</h1><nav class="work-index" aria-label="Filter projects">${links}</nav></div>
+  <section class="section" aria-label="Projects"><div class="grid">${projects.map(card).join('')}</div></section>`;
+ const cards=main.querySelectorAll('.project-card');
+ function applyFilter(){
+  const key=category(location.hash.slice(1).toLowerCase());
+  const active=Object.hasOwn(filters,key) ? key : 'all';
+  main.querySelectorAll('.work-index a').forEach(link=>{
+   if(link.hash==='#'+active) link.setAttribute('aria-current','true');
+   else link.removeAttribute('aria-current');
+  });
+  cards.forEach((el,i)=>{el.hidden=active!=='all' && projects[i].group!==active});
+ }
+ window.addEventListener('hashchange',applyFilter);
+ applyFilter();
 }else if(page==='about'){
  main.classList.add('page-about');main.innerHTML=`<div class="page-heading"><h1>About</h1></div>${profileSummary()}${intro()}${about(true)}${contact(data.profile.email,data.profile.phone,data.profile.phoneHref)}`;
 }else if(page==='contact'){
@@ -56,7 +97,7 @@ if(page==='index'){
  else{
   document.title=p.title+' — '+data.name;
   const fields=[['Practice',p.practice],['Role',p.role],['Project type',p.type],['Scope',p.scope],['Contribution',p.contribution],['Period',p.dates],...(p.facts||[])].filter(([,value])=>value);
-  main.innerHTML=`<div class="page-heading"><a class="project-back" href="work.html#${esc(p.section)}">Back to ${esc(sectionLabels[p.section])}</a><h1>${esc(p.title)}</h1><p>${esc(p.category || sectionLabels[p.section])}</p></div><div class="project-hero">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high" width="1600" height="1000">`:projectCover(p,true)}</div><div class="project-info">${p.description?`<section class="info-row"><h2>Info</h2><div class="prose"><p>${esc(p.description)}</p></div></section>`:''}${fields.length?`<section class="info-row"><h2>Project details</h2><dl class="facts">${fields.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></section>`:''}</div>${projectGallery(p)}${gallery(data.projects.filter(q=>q.id!==p.id).slice(0,4),'Other work',true)}`;
+  main.innerHTML=`<div class="page-heading"><a class="project-back" href="work.html#${p.section==="education"?"academic":esc(p.section)}">Back to ${esc(sectionLabels[p.section])}</a><h1>${esc(p.title)}</h1><p>${esc(p.category || sectionLabels[p.section])}</p></div><div class="project-hero">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high" width="1600" height="1000">`:projectCover(p,true)}</div><div class="project-info">${p.description?`<section class="info-row"><h2>Info</h2><div class="prose"><p>${esc(p.description)}</p></div></section>`:''}${fields.length?`<section class="info-row"><h2>Project details</h2><dl class="facts">${fields.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></section>`:''}</div>${projectGallery(p)}${gallery(data.projects.filter(q=>q.id!==p.id).slice(0,4),'Other work',true)}`;
  }
 }else if(page==='privacy'){
  main.innerHTML='<div class="page-heading"><h1>Privacy</h1></div><div class="legal"><h2>A simple portfolio.</h2><p>This site has no contact form, analytics scripts or advertising cookies. It does not store visitor information in a database.</p><h2>External resources</h2><p>Sample images and fonts load from Framer’s content delivery network. Hosting and external resource providers may receive technical information such as your IP address when your browser requests a page or file. External links take you to other websites with their own privacy practices.</p></div>';
