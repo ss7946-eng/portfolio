@@ -59,6 +59,8 @@
 .page-work .work-index a:is(:hover,[aria-current]){color:var(--ink);border-color:currentColor}
 .page-work .work-index [aria-current]{font-weight:500}
 .page-work .project-card[hidden]{display:none}
+.page-work .image-wrap{aspect-ratio:1}
+.page-work .image-wrap img{width:100%;object-fit:cover}
 .page-work .project-card{container-type:inline-size}
 .page-work .card-caption{display:block;position:relative}
 .page-work .card-title{padding-right:24px;line-height:1.18;text-wrap:pretty}
