@@ -260,7 +260,19 @@ window.PORTFOLIO = {
       "title": "Agency",
       "section": "education",
       "number": "01",
-      "folder": "A01_Agency"
+      "folder": "A01_Agency",
+      "image": "images/A01_Agency/Main.jpg",
+      "images": [
+        "images/A01_Agency/Main.jpg",
+        "images/A01_Agency/1.gif",
+        "images/A01_Agency/2.jpg",
+        "images/A01_Agency/3.jpg",
+        "images/A01_Agency/4.jpg",
+        "images/A01_Agency/5.jpg",
+        "images/A01_Agency/6.jpg",
+        "images/A01_Agency/7.jpg",
+        "images/A01_Agency/8.jpg"
+      ]
     },
     {
       "id": "dar",
