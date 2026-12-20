@@ -65,3 +65,7 @@
 .page-work .card-arrow{position:absolute;right:0;top:12px}
 .page-work .card-subtitle{color:#646464;margin-top:6px;font-size:clamp(11px,4.75cqi,14px);line-height:1.4;letter-spacing:-.015em}
 .page-work .grid .project-card .cover-title{font-size:clamp(19px,8.4cqi,36px);padding:8px 0;line-height:1.1;max-width:100%}
+
+.page-work .work-sections>.section:first-child{padding-top:0}
+.page-work .work-sections>.section[hidden]+.section{margin-top:0;border:0;padding-top:0}
+.page-work .work-sections>.section[hidden]+.section .section-heading{display:none}

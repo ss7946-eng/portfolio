@@ -70,12 +70,18 @@ if(page==='index'){
   const caption=[program,filters[group],period].filter(Boolean).join(' · ');
   return {...p,group,category:caption,sortKey:(end || start || 0)*100+month};
  }).sort((a,b)=>b.sortKey-a.sortKey);
+ const primary=projects.filter(p=>p.group!=='other');
+ const other=projects.filter(p=>p.group==='other');
  main.classList.add('page-work');
  const links=Object.entries(filters).map(([key,label])=>
   `<a href="#${key}">${label}</a>`).join('');
  main.innerHTML=`<div class="page-heading"><h1>Work</h1><nav class="work-index" aria-label="Filter projects">${links}</nav></div>
-  <section class="section" aria-label="Projects"><div class="grid">${projects.map(card).join('')}</div></section>`;
- const cards=main.querySelectorAll('.project-card');
+  <div class="work-sections">
+   <section class="section" aria-label="Projects"><div class="grid">${primary.map(card).join('')}</div></section>
+   ${gallery(other,filters.other)}
+  </div>`;
+ const [primarySection,otherSection]=main.querySelectorAll('.work-sections > section');
+ const cards=primarySection.querySelectorAll('.project-card');
  function applyFilter(){
   const key=category(location.hash.slice(1).toLowerCase());
   const active=Object.hasOwn(filters,key) ? key : 'all';
@@ -83,7 +89,9 @@ if(page==='index'){
    if(link.hash==='#'+active) link.setAttribute('aria-current','true');
    else link.removeAttribute('aria-current');
   });
-  cards.forEach((el,i)=>{el.hidden=active!=='all' && projects[i].group!==active});
+  primarySection.hidden=active==='other';
+  otherSection.hidden=active!=='all' && active!=='other';
+  cards.forEach((el,i)=>{el.hidden=active!=='all' && primary[i].group!==active});
  }
  window.addEventListener('hashchange',applyFilter);
  applyFilter();
